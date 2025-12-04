@@ -1,3 +1,21 @@
+# 24125016 Exercise LAB 05 REPORT
+
+## Template
+I adapted this template from Github Codespaces
+
+## AI Usages
+- Chat GPT 5 mini, 16:00, prompt: "In the App() function, first, when user enter the app, open a box and blur the behind map. The box has a type area to type a name of a destination. After user click, "OK", open the map centered at that location. The box is then hiden to the left and can be reopened by clicking it". Student prompted for reference purposed, he observed and edited when needed.
+
+- Chat GPT 5 mini, 16:30, prompt: "Sau khi hiện lên destination, mark lên 2 khách sạn, 1 nhà hàng, 1 quán cà phê, 1 công viên với marker màu vàng". Student prompted for reference purposed, he observed and edited when needed.
+
+- Chat GPT 5 mini, 16:45, prompt: "Số lượng khách sạn hiển thị giờ còn 1, hiển thị 1 nhà thờ/nhà chùa/nơi tính ngưỡng". Student prompted for reference purposed, he observed and edited when needed.
+
+- Grok Code Fast 1, 17:40, prompt: "Trong hàm geocodeDestination, hãy tách phần truy vấn tọa độ từ API ra thành một file python riêng và xem nó như backend, sau đó rồi nối kết quả từ hàm trong file python vào hàm geocodeDestination này". Student prompted and then proof read to better understand what AI done.
+
+- Grok Code Fast 1, 17:45, prompt: "Also split the API call in fetchWeather into geocode.py. And then reconnect by make a call to the backend.". Student prompted and then proof read to better understand what AI done.
+
+- Grok Code Fast 1, 18:00, prompt: "Also split this function into python and then connect the python with the jsx: fetchPlaces". Student prompted and then proof read to better understand what AI done.
+
 # GitHub Codespaces ♥️ React
 
 Welcome to your shiny new Codespace running React! We've got everything fired up and running for you to explore React.

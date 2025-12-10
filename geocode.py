@@ -2,22 +2,30 @@ from flask import Flask, request, jsonify
 import requests
 from googletrans import Translator
 from flask_cors import CORS
+import time
 
 app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes
 
 API_KEY = '32d4a0376e3e5b25c76f44af2add84b7'  # OpenWeatherMap API key
 translator = Translator()
+last_nominatim_call = 0
 
 @app.route('/geocode', methods=['GET'])
 def geocode():
+    global last_nominatim_call
     dest = request.args.get('dest')
     if not dest:
         return jsonify({'error': 'No destination provided'}), 400
     
     try:
+        # Nominatim requires minimum 1 second between requests
+        time_since_last = time.time() - last_nominatim_call
+        if time_since_last < 1:
+            time.sleep(1 - time_since_last)
+        
         headers = {
-            'User-Agent': 'codespaces-react-app/1.0 (contact: example@example.com)'
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
         }
         resp = requests.get(
             'https://nominatim.openstreetmap.org/search',
@@ -25,6 +33,8 @@ def geocode():
             headers=headers,
             timeout=10
         )
+        last_nominatim_call = time.time()
+        
         if resp.status_code != 200:
             return jsonify({'error': f'Nominatim error {resp.status_code}'}), resp.status_code
         data = resp.json()

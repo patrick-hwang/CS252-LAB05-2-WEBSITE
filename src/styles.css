@@ -126,3 +126,87 @@
   font-size: 14px;
   word-wrap: break-word;
 }
+
+.auth-container {
+  position: absolute;
+  top: 120px;
+  left: 10px;
+  z-index: 1001;
+}
+
+.auth-box {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  min-width: 200px;
+}
+
+.google-signin-btn {
+  padding: 10px 15px;
+  font-size: 14px;
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.google-signin-btn:hover {
+  background: #f8f8f8;
+  border-color: #999;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.user-email {
+  margin: 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.signout-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.signout-btn:hover {
+  background: #c82333;
+}
+
+.error-message {
+  margin: 10px 0 0 0;
+  padding: 8px;
+  background: #f8d7da;
+  color: #721c24;
+  border-radius: 4px;
+  font-size: 12px;
+  text-align: center;
+}

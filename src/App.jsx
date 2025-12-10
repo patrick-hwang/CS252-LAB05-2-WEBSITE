@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./styles.css";
 import Map from "./Map";
+import Login from "./components/Login";
 
 export default function App() {
   const [showBox, setShowBox] = useState(true);
@@ -90,6 +91,7 @@ export default function App() {
       <div className={`map-wrapper ${showBox ? "blurred" : ""}`}>
         <Map center={center} places={places} />
       </div>
+      <Login />
       <div className={`destination-box ${showBox ? "open" : "closed"}`} onClick={toggleBox}>
         <div className="box-content">
           <input

@@ -2,6 +2,10 @@ import { useState } from "react";
 import "./styles.css";
 import Map from "./Map";
 import Login from "./components/Login";
+import AIFeatures from "./AIFeatures";
+
+// Use proxy by default; if VITE_API_URL is set, prefix requests with it
+const API_URL = (import.meta.env.VITE_API_URL && import.meta.env.VITE_API_URL.trim()) || "";
 
 export default function App() {
   const [showBox, setShowBox] = useState(true);
@@ -14,7 +18,7 @@ export default function App() {
 
   const fetchWeather = async (lat, lon) => {
     try {
-      const response = await fetch(`/api/weather?lat=${lat}&lon=${lon}`);
+      const response = await fetch(`${API_URL}/api/weather?lat=${lat}&lon=${lon}`);
       const data = await response.json();
       if (data.temp !== undefined) {
         setWeather(data);
@@ -29,7 +33,7 @@ export default function App() {
   const fetchPlaces = async (center) => {
     const [lat, lng] = center;
     try {
-      const response = await fetch(`/api/places?lat=${lat}&lng=${lng}`);
+      const response = await fetch(`${API_URL}/api/places?lat=${lat}&lng=${lng}`);
       const data = await response.json();
       if (Array.isArray(data)) {
         setPlaces(data);
@@ -43,7 +47,7 @@ export default function App() {
 
   const geocodeDestination = async (dest) => {
     try {
-      const response = await fetch(`/api/geocode?dest=${encodeURIComponent(dest)}`);
+      const response = await fetch(`${API_URL}/api/geocode?dest=${encodeURIComponent(dest)}`);
       const data = await response.json();
       if (data.lat && data.lon) {
         const newCenter = [parseFloat(data.lat), parseFloat(data.lon)];
@@ -51,6 +55,8 @@ export default function App() {
         setCenter(newCenter);
         fetchPlaces(newCenter);
         fetchWeather(data.lat, data.lon);
+        // Only close input box after successful geocoding
+        setShowBox(false);
       } else {
         console.error("Geocoding error:", data.error);
       }
@@ -62,7 +68,6 @@ export default function App() {
   const handleOk = () => {
     if (destination.trim()) {
       geocodeDestination(destination);
-      setShowBox(false);
     }
   };
 
@@ -73,7 +78,10 @@ export default function App() {
   const handleTranslate = async () => {
     if (transInput.trim()) {
       try {
-        const response = await fetch(`/api/translate?text=${encodeURIComponent(transInput)}`);
+        const response = await fetch(
+          `${API_URL}/api/translate?text=${encodeURIComponent(transInput)}&target_lang=vi`,
+          { method: "POST" }
+        );
         const data = await response.json();
         if (data.translated) {
           setTransOutput(data.translated);
@@ -99,7 +107,7 @@ export default function App() {
             placeholder="Enter destination"
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter') handleOk(); }}
+            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); handleOk(); } }}
             onClick={(e) => e.stopPropagation()}
           />
           <button onClick={(e) => { e.stopPropagation(); handleOk(); }}>OK</button>
@@ -122,6 +130,7 @@ export default function App() {
         <button onClick={handleTranslate}>Translate to Vietnamese</button>
         {transOutput && <p>{transOutput}</p>}
       </div>
+      <AIFeatures />
     </div>
   );
 }

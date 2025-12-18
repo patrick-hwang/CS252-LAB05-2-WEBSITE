@@ -4,6 +4,8 @@
 I adapted this template from Github Codespaces
 
 ## AI Usages
+- Github Copilot (Claude Haiku 4.5), 10:40, prompt: "cải tiến website bạn đang có, sử dụng FastAPI và ngrok / pinggy.io / tailscale hoặc bất kì dịch vụ tunnel nào để biến hugging face thành backend phục vụ API. Tích hợp tính năng này vào website hiện có.". Student asked AI to code and the proofread the content of the codes to verify.
+
 - Chat GPT 5 mini, 16:00, prompt: "In the App() function, first, when user enter the app, open a box and blur the behind map. The box has a type area to type a name of a destination. After user click, "OK", open the map centered at that location. The box is then hiden to the left and can be reopened by clicking it". Student prompted for reference purposed, he observed and edited when needed.
 
 - Chat GPT 5 mini, 16:30, prompt: "Sau khi hiện lên destination, mark lên 2 khách sạn, 1 nhà hàng, 1 quán cà phê, 1 công viên với marker màu vàng". Student prompted for reference purposed, he observed and edited when needed.
